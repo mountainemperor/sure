@@ -62,7 +62,7 @@ class EnableBankingEntry::Processor
     end
 
     def external_id
-      id = data[:transaction_id].presence || data[:entry_reference].presence
+      id = data[:entry_reference].presence || data[:transaction_id].presence
       raise ArgumentError, "Enable Banking transaction missing required field 'transaction_id'" unless id
       "enable_banking_#{id}"
     end
